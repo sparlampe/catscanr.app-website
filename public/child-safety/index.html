@@ -1,0 +1,557 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <title>Child Safety &amp; CSAE Prevention — CatScanR</title>
+  <link rel="preconnect" href="https://fonts.googleapis.com">
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+  <link href="https://fonts.googleapis.com/css2?family=Bricolage+Grotesque:opsz,wght@12..96,400;12..96,600;12..96,800&family=DM+Sans:ital,opsz,wght@0,9..40,400;0,9..40,500;0,9..40,600;1,9..40,400&display=swap" rel="stylesheet">
+  <style>
+    :root {
+      --gold: #F2C00C;
+      --amber: #F6AA20;
+      --peach: #FFD8A8;
+      --cream: #FFF8ED;
+      --warm-white: #FFFCF5;
+      --bg: #FAF6EE;
+      --text: #2D2417;
+      --text-mid: #5C4E3C;
+      --text-light: #8A7D6B;
+      --border: #EDE5D8;
+      --radius: 20px;
+    }
+
+    * { margin: 0; padding: 0; box-sizing: border-box; }
+
+    html { scroll-behavior: smooth; }
+
+    body {
+      font-family: 'DM Sans', sans-serif;
+      background: var(--warm-white);
+      color: var(--text);
+      line-height: 1.7;
+      -webkit-font-smoothing: antialiased;
+    }
+
+    /* ---- Noise overlay ---- */
+    body::before {
+      content: '';
+      position: fixed;
+      inset: 0;
+      z-index: 9999;
+      pointer-events: none;
+      opacity: 0.025;
+      background-image: url("data:image/svg+xml,%3Csvg viewBox='0 0 256 256' xmlns='http://www.w3.org/2000/svg'%3E%3Cfilter id='n'%3E%3CfeTurbulence type='fractalNoise' baseFrequency='0.9' numOctaves='4' stitchTiles='stitch'/%3E%3C/filter%3E%3Crect width='100%25' height='100%25' filter='url(%23n)'/%3E%3C/svg%3E");
+      background-repeat: repeat;
+      background-size: 256px;
+    }
+
+    /* ---- Typography ---- */
+    h1, h2, h3, h4 {
+      font-family: 'Bricolage Grotesque', serif;
+      font-weight: 800;
+      line-height: 1.15;
+      letter-spacing: -0.02em;
+      color: var(--text);
+    }
+
+    /* ---- NAV ---- */
+    nav {
+      position: fixed;
+      top: 0;
+      left: 0;
+      right: 0;
+      z-index: 100;
+      padding: 16px 24px;
+      background: rgba(255, 252, 245, 0.92);
+      backdrop-filter: blur(12px);
+      -webkit-backdrop-filter: blur(12px);
+      box-shadow: 0 1px 0 var(--border);
+    }
+    nav .nav-inner {
+      max-width: 1200px;
+      margin: 0 auto;
+      display: flex;
+      align-items: center;
+      justify-content: space-between;
+    }
+    nav .logo { height: 40px; }
+    nav .nav-links { display: flex; gap: 32px; align-items: center; }
+    nav .nav-links a {
+      font-size: 14px;
+      font-weight: 500;
+      color: var(--text-mid);
+      text-decoration: none;
+      letter-spacing: 0.01em;
+      transition: color 0.2s;
+    }
+    nav .nav-links a:hover { color: var(--amber); }
+    nav .nav-cta {
+      background: var(--gold);
+      color: #fff;
+      padding: 10px 24px;
+      border-radius: 100px;
+      font-size: 14px;
+      font-weight: 600;
+      text-decoration: none;
+      transition: transform 0.2s, box-shadow 0.2s;
+      box-shadow: 0 2px 12px rgba(242, 192, 12, 0.3);
+    }
+    nav .nav-cta:hover {
+      transform: translateY(-1px);
+      box-shadow: 0 4px 20px rgba(242, 192, 12, 0.4);
+    }
+
+    /* ---- MAIN CONTENT ---- */
+    main {
+      max-width: 800px;
+      margin: 0 auto;
+      padding: 120px 24px 80px;
+    }
+
+    .page-title {
+      font-size: clamp(32px, 4vw, 48px);
+      margin-bottom: 8px;
+    }
+
+    .page-subtitle {
+      font-size: 18px;
+      color: var(--text-mid);
+      margin-bottom: 8px;
+    }
+
+    .last-updated {
+      color: var(--text-light);
+      font-size: 14px;
+      margin-bottom: 48px;
+    }
+
+    /* ---- TOC ---- */
+    .toc {
+      background: var(--cream);
+      border: 1px solid var(--border);
+      border-radius: var(--radius);
+      padding: 28px 32px;
+      margin-bottom: 56px;
+    }
+    .toc h2 {
+      font-size: 18px;
+      font-weight: 600;
+      margin-bottom: 16px;
+      padding-bottom: 12px;
+      border-bottom: 1px solid var(--border);
+    }
+    .toc ol {
+      padding-left: 20px;
+    }
+    .toc li {
+      margin-bottom: 6px;
+    }
+    .toc a {
+      color: var(--amber);
+      text-decoration: none;
+      font-size: 15px;
+      transition: color 0.2s;
+    }
+    .toc a:hover {
+      color: var(--gold);
+    }
+
+    /* ---- SECTIONS ---- */
+    section {
+      margin-bottom: 48px;
+    }
+
+    section h2 {
+      font-size: 24px;
+      font-weight: 800;
+      margin-bottom: 20px;
+      padding-bottom: 12px;
+      border-bottom: 2px solid var(--border);
+    }
+
+    section h3 {
+      font-size: 16px;
+      font-weight: 600;
+      color: var(--text-mid);
+      margin: 24px 0 8px;
+    }
+
+    p {
+      margin-bottom: 12px;
+      font-size: 15px;
+      line-height: 1.75;
+    }
+
+    ul, ol {
+      margin: 8px 0 16px 24px;
+      font-size: 15px;
+    }
+
+    li {
+      margin-bottom: 4px;
+      line-height: 1.7;
+    }
+
+    a { color: var(--amber); transition: color 0.2s; }
+    a:hover { color: var(--gold); }
+
+    .contact-box {
+      background: var(--cream);
+      border: 1px solid var(--border);
+      border-radius: var(--radius);
+      padding: 24px 28px;
+      margin-top: 16px;
+    }
+
+    .contact-box p {
+      margin-bottom: 8px;
+    }
+
+    .contact-box p:last-child {
+      margin-bottom: 0;
+    }
+
+    /* ---- FOOTER ---- */
+    footer {
+      padding: 48px 24px;
+      border-top: 1px solid var(--border);
+    }
+    footer .footer-inner {
+      max-width: 1200px;
+      margin: 0 auto;
+      display: flex;
+      justify-content: space-between;
+      align-items: center;
+    }
+    footer .footer-left {
+      display: flex;
+      align-items: center;
+      gap: 12px;
+    }
+    footer .footer-logo { height: 28px; opacity: 0.6; }
+    footer .footer-copy {
+      font-size: 13px;
+      color: var(--text-light);
+    }
+    footer .footer-links {
+      display: flex;
+      gap: 24px;
+    }
+    footer .footer-links a {
+      font-size: 13px;
+      color: var(--text-light);
+      text-decoration: none;
+      transition: color 0.2s;
+    }
+    footer .footer-links a:hover { color: var(--amber); }
+
+    /* ---- RESPONSIVE ---- */
+    @media (max-width: 768px) {
+      .nav-links { display: none; }
+      footer .footer-inner { flex-direction: column; gap: 16px; text-align: center; }
+    }
+  </style>
+</head>
+<body>
+
+<!-- NAV -->
+<nav>
+  <div class="nav-inner">
+    <a href="/"><img src="/logo.svg" alt="CatScanR" class="logo"></a>
+    <div class="nav-links">
+      <a href="/">Home</a>
+      <a href="/#features">Features</a>
+      <a href="/#how-it-works">How It Works</a>
+      <a href="/#download" class="nav-cta">Get the App</a>
+    </div>
+  </div>
+</nav>
+
+<main>
+  <h1 class="page-title">Child Safety &amp; CSAE Prevention Standards</h1>
+  <p class="page-subtitle">Child Sexual Abuse and Exploitation Prevention Policy</p>
+  <p class="last-updated">Last updated: February 2, 2026</p>
+
+  <div class="toc">
+    <h2>Table of Contents</h2>
+    <ol>
+      <li><a href="#s1">Policy Statement</a></li>
+      <li><a href="#s2">Scope and Definitions</a></li>
+      <li><a href="#s3">Age Restrictions and Verification</a></li>
+      <li><a href="#s4">Content Moderation and Detection</a></li>
+      <li><a href="#s5">Platform Design Safety Features</a></li>
+      <li><a href="#s6">Incident Response Protocol</a></li>
+      <li><a href="#s7">Training and Accountability</a></li>
+      <li><a href="#s8">User Education and Resources</a></li>
+      <li><a href="#s9">Continuous Improvement</a></li>
+      <li><a href="#s10">Contact and Reporting Channels</a></li>
+      <li><a href="#s11">Policy Updates</a></li>
+    </ol>
+  </div>
+
+  <!-- 1. Policy Statement -->
+  <section id="s1">
+    <h2>1. Policy Statement</h2>
+    <p>CatScanR Inc. (&ldquo;CatScanR&rdquo;, &ldquo;we&rdquo;, &ldquo;us&rdquo;, or &ldquo;our&rdquo;) is unequivocally committed to protecting children from all forms of sexual abuse and exploitation. We have zero tolerance for Child Sexual Abuse Material (CSAM), child grooming, child trafficking, or any content or behavior that sexualizes, endangers, or exploits minors.</p>
+    <p>This policy outlines our comprehensive approach to preventing, detecting, and responding to child safety risks on our platform. We comply with all applicable laws including:</p>
+    <ol>
+      <li>Swiss Federal Act on Data Protection (nFADP)</li>
+      <li>European Union General Data Protection Regulation (GDPR)</li>
+      <li>U.S. laws including 18 U.S.C. &sect; 2258A (CSAM reporting requirements)</li>
+      <li>Apple App Store and Google Play Store child safety requirements</li>
+      <li>International conventions including the UN Convention on the Rights of the Child</li>
+    </ol>
+  </section>
+
+  <!-- 2. Scope and Definitions -->
+  <section id="s2">
+    <h2>2. Scope and Definitions</h2>
+
+    <h3>2.1. Who is a Child?</h3>
+    <p>For purposes of this policy, a &ldquo;child&rdquo; or &ldquo;minor&rdquo; is any person under 18 years of age, regardless of the age of majority in their jurisdiction.</p>
+
+    <h3>2.2. Prohibited Content and Conduct</h3>
+    <p>The following are strictly prohibited on CatScanR:</p>
+    <ul>
+      <li><strong>Child Sexual Abuse Material (CSAM):</strong> Any visual depiction of sexually explicit conduct involving a minor, including photographs, videos, digital images, and computer-generated images.</li>
+      <li><strong>Child Sexual Exploitation:</strong> Any attempt to sexually exploit a child, including solicitation, enticement, or coercion of a child to engage in sexual activity.</li>
+      <li><strong>Child Grooming:</strong> Any communication or interaction designed to build trust with a child or their guardian for the purpose of sexual abuse or exploitation.</li>
+      <li><strong>Sexualization of Minors:</strong> Any content that sexualizes minors, including suggestive or sexual comments about children, inappropriate images, or content that depicts children in a sexual manner.</li>
+      <li><strong>Child Trafficking:</strong> Any facilitation, promotion, or engagement in child trafficking or exploitation.</li>
+      <li><strong>Age Misrepresentation:</strong> Adults posing as minors or minors misrepresenting their age to access the platform.</li>
+      <li><strong>Inappropriate Contact:</strong> Adults attempting to contact, communicate with, or meet minors for inappropriate purposes.</li>
+    </ul>
+  </section>
+
+  <!-- 3. Age Restrictions and Verification -->
+  <section id="s3">
+    <h2>3. Age Restrictions and Verification</h2>
+
+    <h3>3.1. Minimum Age Requirement</h3>
+    <p>CatScanR is restricted to users aged 18 and older. We do not knowingly allow children under 18 to create accounts or use our platform.</p>
+
+    <h3>3.2. Age Verification Measures</h3>
+    <p>We implement the following age verification measures:</p>
+    <ul>
+      <li>Users must confirm they are 18 or older during registration.</li>
+      <li>Age verification through third-party authentication providers (Google, Facebook, Apple).</li>
+      <li>Behavioral analysis to detect potential underage users.</li>
+      <li>Community reporting mechanisms for suspected underage accounts.</li>
+      <li>Additional verification requests when suspicious activity is detected.</li>
+    </ul>
+
+    <h3>3.3. Immediate Action on Underage Accounts</h3>
+    <p>If we become aware that a user is under 18:</p>
+    <ul>
+      <li>The account is immediately suspended.</li>
+      <li>All user content is deleted.</li>
+      <li>Personal data is deleted as required by law.</li>
+      <li>If there are indicators of grooming or exploitation, we report to authorities.</li>
+    </ul>
+  </section>
+
+  <!-- 4. Content Moderation and Detection -->
+  <section id="s4">
+    <h2>4. Content Moderation and Detection</h2>
+
+    <h3>4.1. Automated Detection Systems</h3>
+    <p>We employ multiple layers of automated detection:</p>
+    <ul>
+      <li><strong>Hash Matching:</strong> We use PhotoDNA, MD5, SHA-1, and other hash-matching technologies to detect known CSAM against databases maintained by the National Center for Missing &amp; Exploited Children (NCMEC), Internet Watch Foundation (IWF), and other recognized authorities.</li>
+      <li><strong>AI/ML Classification:</strong> Machine learning models trained to identify potential CSAM, grooming patterns, and inappropriate content involving minors.</li>
+      <li><strong>Text Analysis:</strong> Natural language processing to detect grooming language, solicitation attempts, and inappropriate communications.</li>
+      <li><strong>Behavioral Signals:</strong> Pattern analysis to identify suspicious account behavior consistent with child exploitation.</li>
+    </ul>
+
+    <h3>4.2. Human Review</h3>
+    <p>All content flagged by automated systems undergoes human review by trained content moderators who:</p>
+    <ul>
+      <li>Are specifically trained in child safety and CSAM identification.</li>
+      <li>Follow established protocols aligned with industry standards.</li>
+      <li>Have access to mental health support due to the nature of the work.</li>
+      <li>Operate under strict confidentiality and security protocols.</li>
+    </ul>
+
+    <h3>4.3. User Reporting</h3>
+    <p>We provide multiple channels for users to report concerns:</p>
+    <ul>
+      <li>In-app reporting button on every profile and piece of content.</li>
+      <li>Dedicated email: <a href="mailto:support@catscanr.app">support@catscanr.app</a></li>
+      <li>Anonymous reporting options to protect reporter identity.</li>
+      <li>24/7 monitoring of all reports with priority escalation for child safety issues.</li>
+    </ul>
+  </section>
+
+  <!-- 5. Platform Design Safety Features -->
+  <section id="s5">
+    <h2>5. Platform Design Safety Features</h2>
+
+    <h3>5.1. Built-in Safety Measures</h3>
+    <p>CatScanR incorporates safety-by-design principles:</p>
+    <ul>
+      <li><strong>Location Privacy:</strong> Exact addresses are never displayed publicly &mdash; only approximate city-level locations appear on the map.</li>
+      <li><strong>GPS Verification:</strong> PawsUp meetup verification requires physical proximity, making it difficult for online-only predators to exploit the system.</li>
+      <li><strong>Public-First Design:</strong> All profiles and content are public, reducing opportunities for private grooming.</li>
+      <li><strong>Messaging Transparency:</strong> Message history is logged and can be reviewed if reports are filed.</li>
+      <li><strong>No Private Media Sharing:</strong> Photos and videos can only be posted to public profiles, not sent privately in messages.</li>
+      <li><strong>Rate Limiting:</strong> Limits on messaging frequency and PawsUp scans prevent mass contact attempts.</li>
+    </ul>
+
+    <h3>5.2. Metadata Retention</h3>
+    <p>For child safety investigations, we retain:</p>
+    <ul>
+      <li>Account creation data including IP addresses and device identifiers.</li>
+      <li>Message logs and interaction histories.</li>
+      <li>GPS data from PawsUp verifications.</li>
+      <li>Deleted content (temporarily) for investigation purposes.</li>
+    </ul>
+  </section>
+
+  <!-- 6. Incident Response Protocol -->
+  <section id="s6">
+    <h2>6. Incident Response Protocol</h2>
+
+    <h3>6.1. Immediate Actions</h3>
+    <p>Upon detection or report of CSAM or child exploitation:</p>
+    <ul>
+      <li><strong>Within 1 hour:</strong> Content is removed and account is suspended.</li>
+      <li><strong>Within 24 hours:</strong> Report filed with NCMEC (U.S.), Swiss Federal Police, and other relevant authorities.</li>
+      <li><strong>Preservation:</strong> All evidence is preserved for law enforcement (minimum 90 days, or longer if requested).</li>
+      <li><strong>Hash Creation:</strong> Detected CSAM is hashed and added to our detection database.</li>
+      <li><strong>Account Ban:</strong> Permanent ban with device fingerprinting to prevent account recreation.</li>
+    </ul>
+
+    <h3>6.2. Law Enforcement Cooperation</h3>
+    <p>We fully cooperate with law enforcement including:</p>
+    <ul>
+      <li>Providing all requested data within legal timeframes.</li>
+      <li>Maintaining evidence preservation holds as requested.</li>
+      <li>Designating a law enforcement liaison for urgent requests.</li>
+      <li>Responding to emergency disclosure requests within 1 hour.</li>
+    </ul>
+
+    <h3>6.3. Mandatory Reporting</h3>
+    <p>We file reports with the following authorities as legally required:</p>
+    <ul>
+      <li><strong>United States:</strong> National Center for Missing &amp; Exploited Children (NCMEC) via CyberTipline.</li>
+      <li><strong>Switzerland:</strong> Swiss Federal Office of Police (fedpol) and relevant cantonal authorities.</li>
+      <li><strong>European Union:</strong> Europol and national authorities in affected member states.</li>
+      <li><strong>International:</strong> Interpol for cross-border cases.</li>
+    </ul>
+  </section>
+
+  <!-- 7. Training and Accountability -->
+  <section id="s7">
+    <h2>7. Training and Accountability</h2>
+
+    <h3>7.1. Team Training</h3>
+    <p>All CatScanR team members receive mandatory training on:</p>
+    <ul>
+      <li>Child safety best practices and indicators of abuse.</li>
+      <li>CSAM identification and reporting procedures.</li>
+      <li>Grooming tactics and exploitation patterns.</li>
+      <li>Legal obligations under Swiss, EU, and international law.</li>
+      <li>Trauma-informed response protocols.</li>
+    </ul>
+    <p>Training is updated annually and whenever significant policy or legal changes occur.</p>
+
+    <h3>7.2. Third-Party Audits</h3>
+    <p>We commit to:</p>
+    <ul>
+      <li>Annual third-party audits of our child safety measures.</li>
+      <li>Participation in industry working groups (e.g., Technology Coalition, INHOPE).</li>
+      <li>Transparency reports disclosing child safety metrics (without compromising investigations).</li>
+    </ul>
+  </section>
+
+  <!-- 8. User Education and Resources -->
+  <section id="s8">
+    <h2>8. User Education and Resources</h2>
+
+    <h3>8.1. Safety Resources</h3>
+    <p>We provide users with:</p>
+    <ul>
+      <li>In-app safety center with guidelines for safe meetups.</li>
+      <li>Red flag indicators for recognizing suspicious behavior.</li>
+      <li>Links to child safety organizations and hotlines.</li>
+      <li>Clear reporting mechanisms and what happens after a report.</li>
+    </ul>
+
+    <h3>8.2. Community Standards</h3>
+    <p>Users agree to:</p>
+    <ul>
+      <li>Report any suspected child exploitation immediately.</li>
+      <li>Not attempt to contact minors through the platform.</li>
+      <li>Meet only in public places and take safety precautions.</li>
+      <li>Not share personal information that could endanger children.</li>
+    </ul>
+  </section>
+
+  <!-- 9. Continuous Improvement -->
+  <section id="s9">
+    <h2>9. Continuous Improvement</h2>
+    <p>We are committed to continuously improving our child safety measures through:</p>
+    <ul>
+      <li>Regular security and safety audits.</li>
+      <li>Adoption of new detection technologies as they become available.</li>
+      <li>Collaboration with child safety organizations and experts.</li>
+      <li>Monitoring emerging threats and exploitation tactics.</li>
+      <li>User feedback on safety features and concerns.</li>
+    </ul>
+  </section>
+
+  <!-- 10. Contact and Reporting Channels -->
+  <section id="s10">
+    <h2>10. Contact and Reporting Channels</h2>
+
+    <h3>10.1. Report Child Safety Concerns</h3>
+    <div class="contact-box">
+      <p><strong>Email:</strong> <a href="mailto:support@catscanr.app">support@catscanr.app</a> (monitored 24/7)</p>
+      <p><strong>In-app:</strong> Use the &ldquo;Report&rdquo; button on any profile or content</p>
+      <p><strong>Emergency:</strong> If you believe a child is in immediate danger, contact local law enforcement immediately</p>
+    </div>
+
+    <h3>10.2. External Reporting Resources</h3>
+    <div class="contact-box">
+      <p><strong>NCMEC CyberTipline (U.S.):</strong> <a href="https://www.cybertipline.org" target="_blank">www.cybertipline.org</a></p>
+      <p><strong>Swiss Federal Police:</strong> +41 58 463 11 23</p>
+      <p><strong>Europol:</strong> <a href="https://www.europol.europa.eu/report-a-crime" target="_blank">www.europol.europa.eu/report-a-crime</a></p>
+      <p><strong>Internet Watch Foundation:</strong> <a href="https://www.iwf.org.uk" target="_blank">www.iwf.org.uk</a></p>
+    </div>
+
+    <h3>10.3. Company Contact</h3>
+    <div class="contact-box">
+      <p>CatScanR Inc.</p>
+      <p>Switzerland</p>
+      <p><strong>Child Safety Officer:</strong> <a href="mailto:support@catscanr.app">support@catscanr.app</a></p>
+    </div>
+  </section>
+
+  <!-- 11. Policy Updates -->
+  <section id="s11">
+    <h2>11. Policy Updates</h2>
+    <p>This policy may be updated as laws, technologies, and best practices evolve. Material changes will be communicated to users. The current version is always available at <a href="/child-safety/">catscanr.app/child-safety</a>.</p>
+    <p>Last reviewed: February 2, 2026<br>Next scheduled review: August 2, 2026</p>
+  </section>
+
+</main>
+
+<!-- FOOTER -->
+<footer>
+  <div class="footer-inner">
+    <div class="footer-left">
+      <img src="/logo.svg" alt="CatScanR" class="footer-logo">
+      <span class="footer-copy">&copy; 2026 CatScanR</span>
+    </div>
+    <div class="footer-links">
+      <a href="/privacy/">Privacy Policy</a>
+      <a href="/child-safety/">Child Safety</a>
+      <a href="mailto:support@catscanr.app">Contact</a>
+    </div>
+  </div>
+</footer>
+
+</body>
+</html>

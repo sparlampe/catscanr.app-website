@@ -1,0 +1,558 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <title>Privacy Policy — CatScanR</title>
+  <link rel="preconnect" href="https://fonts.googleapis.com">
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+  <link href="https://fonts.googleapis.com/css2?family=Bricolage+Grotesque:opsz,wght@12..96,400;12..96,600;12..96,800&family=DM+Sans:ital,opsz,wght@0,9..40,400;0,9..40,500;0,9..40,600;1,9..40,400&display=swap" rel="stylesheet">
+  <style>
+    :root {
+      --gold: #F2C00C;
+      --amber: #F6AA20;
+      --peach: #FFD8A8;
+      --cream: #FFF8ED;
+      --warm-white: #FFFCF5;
+      --bg: #FAF6EE;
+      --text: #2D2417;
+      --text-mid: #5C4E3C;
+      --text-light: #8A7D6B;
+      --border: #EDE5D8;
+      --radius: 20px;
+    }
+
+    * { margin: 0; padding: 0; box-sizing: border-box; }
+
+    html { scroll-behavior: smooth; }
+
+    body {
+      font-family: 'DM Sans', sans-serif;
+      background: var(--warm-white);
+      color: var(--text);
+      line-height: 1.7;
+      -webkit-font-smoothing: antialiased;
+    }
+
+    /* ---- Noise overlay ---- */
+    body::before {
+      content: '';
+      position: fixed;
+      inset: 0;
+      z-index: 9999;
+      pointer-events: none;
+      opacity: 0.025;
+      background-image: url("data:image/svg+xml,%3Csvg viewBox='0 0 256 256' xmlns='http://www.w3.org/2000/svg'%3E%3Cfilter id='n'%3E%3CfeTurbulence type='fractalNoise' baseFrequency='0.9' numOctaves='4' stitchTiles='stitch'/%3E%3C/filter%3E%3Crect width='100%25' height='100%25' filter='url(%23n)'/%3E%3C/svg%3E");
+      background-repeat: repeat;
+      background-size: 256px;
+    }
+
+    /* ---- Typography ---- */
+    h1, h2, h3, h4 {
+      font-family: 'Bricolage Grotesque', serif;
+      font-weight: 800;
+      line-height: 1.15;
+      letter-spacing: -0.02em;
+      color: var(--text);
+    }
+
+    /* ---- NAV ---- */
+    nav {
+      position: fixed;
+      top: 0;
+      left: 0;
+      right: 0;
+      z-index: 100;
+      padding: 16px 24px;
+      background: rgba(255, 252, 245, 0.92);
+      backdrop-filter: blur(12px);
+      -webkit-backdrop-filter: blur(12px);
+      box-shadow: 0 1px 0 var(--border);
+    }
+    nav .nav-inner {
+      max-width: 1200px;
+      margin: 0 auto;
+      display: flex;
+      align-items: center;
+      justify-content: space-between;
+    }
+    nav .logo { height: 40px; }
+    nav .nav-links { display: flex; gap: 32px; align-items: center; }
+    nav .nav-links a {
+      font-size: 14px;
+      font-weight: 500;
+      color: var(--text-mid);
+      text-decoration: none;
+      letter-spacing: 0.01em;
+      transition: color 0.2s;
+    }
+    nav .nav-links a:hover { color: var(--amber); }
+    nav .nav-cta {
+      background: var(--gold);
+      color: #fff;
+      padding: 10px 24px;
+      border-radius: 100px;
+      font-size: 14px;
+      font-weight: 600;
+      text-decoration: none;
+      transition: transform 0.2s, box-shadow 0.2s;
+      box-shadow: 0 2px 12px rgba(242, 192, 12, 0.3);
+    }
+    nav .nav-cta:hover {
+      transform: translateY(-1px);
+      box-shadow: 0 4px 20px rgba(242, 192, 12, 0.4);
+    }
+
+    /* ---- MAIN CONTENT ---- */
+    main {
+      max-width: 800px;
+      margin: 0 auto;
+      padding: 120px 24px 80px;
+    }
+
+    .page-title {
+      font-size: clamp(32px, 4vw, 48px);
+      margin-bottom: 8px;
+    }
+
+    .last-updated {
+      color: var(--text-light);
+      font-size: 14px;
+      margin-bottom: 48px;
+    }
+
+    /* ---- TOC ---- */
+    .toc {
+      background: var(--cream);
+      border: 1px solid var(--border);
+      border-radius: var(--radius);
+      padding: 28px 32px;
+      margin-bottom: 56px;
+    }
+    .toc h2 {
+      font-size: 18px;
+      font-weight: 600;
+      margin-bottom: 16px;
+      padding-bottom: 12px;
+      border-bottom: 1px solid var(--border);
+    }
+    .toc ol {
+      padding-left: 20px;
+    }
+    .toc li {
+      margin-bottom: 6px;
+    }
+    .toc a {
+      color: var(--amber);
+      text-decoration: none;
+      font-size: 15px;
+      transition: color 0.2s;
+    }
+    .toc a:hover {
+      color: var(--gold);
+    }
+
+    /* ---- SECTIONS ---- */
+    section {
+      margin-bottom: 48px;
+    }
+
+    section h2 {
+      font-size: 24px;
+      font-weight: 800;
+      margin-bottom: 20px;
+      padding-bottom: 12px;
+      border-bottom: 2px solid var(--border);
+    }
+
+    section h3 {
+      font-size: 16px;
+      font-weight: 600;
+      color: var(--text-mid);
+      margin: 24px 0 8px;
+    }
+
+    p {
+      margin-bottom: 12px;
+      font-size: 15px;
+      line-height: 1.75;
+    }
+
+    ul, ol {
+      margin: 8px 0 16px 24px;
+      font-size: 15px;
+    }
+
+    li {
+      margin-bottom: 4px;
+      line-height: 1.7;
+    }
+
+    a { color: var(--amber); transition: color 0.2s; }
+    a:hover { color: var(--gold); }
+
+    .contact-box {
+      background: var(--cream);
+      border: 1px solid var(--border);
+      border-radius: var(--radius);
+      padding: 24px 28px;
+      margin-top: 16px;
+    }
+
+    /* ---- FOOTER ---- */
+    footer {
+      padding: 48px 24px;
+      border-top: 1px solid var(--border);
+    }
+    footer .footer-inner {
+      max-width: 1200px;
+      margin: 0 auto;
+      display: flex;
+      justify-content: space-between;
+      align-items: center;
+    }
+    footer .footer-left {
+      display: flex;
+      align-items: center;
+      gap: 12px;
+    }
+    footer .footer-logo { height: 28px; opacity: 0.6; }
+    footer .footer-copy {
+      font-size: 13px;
+      color: var(--text-light);
+    }
+    footer .footer-links {
+      display: flex;
+      gap: 24px;
+    }
+    footer .footer-links a {
+      font-size: 13px;
+      color: var(--text-light);
+      text-decoration: none;
+      transition: color 0.2s;
+    }
+    footer .footer-links a:hover { color: var(--amber); }
+
+    /* ---- RESPONSIVE ---- */
+    @media (max-width: 768px) {
+      .nav-links { display: none; }
+      footer .footer-inner { flex-direction: column; gap: 16px; text-align: center; }
+    }
+  </style>
+</head>
+<body>
+
+<!-- NAV -->
+<nav>
+  <div class="nav-inner">
+    <a href="/"><img src="/logo.svg" alt="CatScanR" class="logo"></a>
+    <div class="nav-links">
+      <a href="/">Home</a>
+      <a href="/#features">Features</a>
+      <a href="/#how-it-works">How It Works</a>
+      <a href="/#download" class="nav-cta">Get the App</a>
+    </div>
+  </div>
+</nav>
+
+<main>
+  <h1 class="page-title">Privacy Policy</h1>
+  <p class="last-updated">Last updated: February 2, 2026</p>
+
+  <div class="toc">
+    <h2>Table of Contents</h2>
+    <ol>
+      <li><a href="#s1">Introduction</a></li>
+      <li><a href="#s2">Definitions</a></li>
+      <li><a href="#s3">Information We Collect</a></li>
+      <li><a href="#s4">How We Use Your Data</a></li>
+      <li><a href="#s5">Your Rights</a></li>
+      <li><a href="#s6">Data Storage &amp; Security</a></li>
+      <li><a href="#s7">Data Sharing</a></li>
+      <li><a href="#s8">Location Data</a></li>
+      <li><a href="#s9">Third-Party Services</a></li>
+      <li><a href="#s10">International Data Transfers</a></li>
+      <li><a href="#s11">Children's Privacy</a></li>
+      <li><a href="#s12">Contact Us</a></li>
+      <li><a href="#s13">Feedback</a></li>
+    </ol>
+  </div>
+
+  <!-- 1. Introduction -->
+  <section id="s1">
+    <h2>1. Introduction</h2>
+
+    <h3>1.1 Welcome</h3>
+    <p>Welcome to CatScanR! Thank you for joining CatScanR, our community of cat lovers!</p>
+    <p>CatScanR is a mobile platform designed to help cat lovers discover cats and connect with other cat lovers in their area. Our platform facilitates real-world connections through map-based discovery, messaging, and verified meetups using our PawsUp reward system.</p>
+    <p>To use CatScanR, we have established Terms and Conditions and this Privacy Policy. &lsquo;We&rsquo;, &lsquo;us&rsquo;, and &lsquo;our&rsquo; refer to CatScanR Inc., a company registered in Switzerland. Please read these documents carefully before using our Platform.</p>
+    <p>We are committed to protecting your privacy. This Privacy Policy describes how we collect, use, store, and protect your personal information.</p>
+
+    <h3>1.2 Privacy Policy Scope</h3>
+    <p>This Privacy Policy applies to your use of the CatScanR mobile applications for iOS and Android, and any related services (collectively, the &ldquo;Platform&rdquo;).</p>
+    <p>Definitions used in this Privacy Policy have the same meaning as in our Terms and Conditions, unless otherwise specified.</p>
+    <p>CatScanR Inc. is the data controller of the personal information we hold about you.</p>
+
+    <h3>1.3 Data Protection Compliance</h3>
+    <p>This Privacy Policy has been prepared in accordance with:</p>
+    <ul>
+      <li>The Swiss Federal Act on Data Protection (nFADP)</li>
+      <li>The EU General Data Protection Regulation (GDPR)</li>
+    </ul>
+    <p>We comply with both Swiss and EU data protection standards to ensure the highest level of privacy protection for all our users.</p>
+
+    <h3>1.4 Agreement by Use</h3>
+    <p>By using CatScanR, you agree to this Privacy Policy.</p>
+    <p>You are responsible for the accuracy of the personal information you provide. Incorrect information may prevent you from accessing our Platform and limit our ability to contact you.</p>
+    <p>If you do not agree with this Privacy Policy, please do not use CatScanR.</p>
+    <p>You must be 18 years or older to use CatScanR. If you are under 18, your parent or guardian must agree to this Privacy Policy on your behalf. We do not knowingly collect personal information from individuals under 18. If you learn that your child has provided information without permission, please contact us immediately at <a href="mailto:support@catscanr.app">support@catscanr.app</a> so we can delete such information.</p>
+
+    <h3>1.5 Changes to This Policy</h3>
+    <p>We may modify this Privacy Policy at any time. Changes become effective immediately upon posting. Your continued use of CatScanR after changes constitutes acceptance of the revised policy. We recommend reviewing this policy regularly.</p>
+  </section>
+
+  <!-- 2. Definitions -->
+  <section id="s2">
+    <h2>2. Definitions</h2>
+
+    <h3>2.1 Platform</h3>
+    <p>&ldquo;Platform&rdquo; means the CatScanR mobile applications for iOS and Android, and any related services.</p>
+
+    <h3>2.2 User</h3>
+    <p>&ldquo;User&rdquo; means any person who has created an account on CatScanR, whether as a Cat Pawrent (with cat) or Cat Lover (without cat).</p>
+
+    <h3>2.3 Cat Profile</h3>
+    <p>&ldquo;Cat Profile&rdquo; means the information provided by a User about their cat, including photos, videos, name, age, breed, color, and bio.</p>
+
+    <h3>2.4 User Content</h3>
+    <p>&ldquo;User Content&rdquo; means content posted by Users, including cat profiles, photos, videos, messages, and community feed posts.</p>
+
+    <h3>2.5 PawsUp</h3>
+    <p>&ldquo;PawsUp&rdquo; means our verification system that confirms real-world meetups between Users through QR code scanning with GPS proximity verification.</p>
+
+    <h3>2.6 Personal Data</h3>
+    <p>&ldquo;Personal Data&rdquo; means any data that identifies you or relates to you as an individual.</p>
+  </section>
+
+  <!-- 3. Information We Collect -->
+  <section id="s3">
+    <h2>3. Information We Collect</h2>
+
+    <h3>3.1 Information You Provide</h3>
+    <p>We collect information you voluntarily provide when using CatScanR:</p>
+    <ul>
+      <li>Account registration information (name, email, password)</li>
+      <li>Profile information (display name, photo, bio)</li>
+      <li>Cat profile details (name, photos, videos, breed, age, sex, color, bio)</li>
+      <li>Messages and communications with other Users</li>
+      <li>Community feed posts and interactions</li>
+      <li>Location data (home address for map placement)</li>
+      <li>Social media links (Instagram, TikTok, etc.)</li>
+      <li>Feedback and support communications</li>
+    </ul>
+
+    <h3>3.2 Automatically Collected Data</h3>
+    <p>We automatically collect:</p>
+    <ul>
+      <li>Device information (type, operating system, version)</li>
+      <li>Usage data (features used, interaction patterns)</li>
+      <li>Log data (access times, pages viewed, crashes)</li>
+      <li>Location data (when using map or PawsUp features)</li>
+      <li>IP address</li>
+    </ul>
+
+    <h3>3.3 Authentication Data</h3>
+    <p>When you sign in using Google, Facebook, or Apple authentication, we receive basic profile information as permitted by those services (name, email, profile picture).</p>
+  </section>
+
+  <!-- 4. How We Use Your Data -->
+  <section id="s4">
+    <h2>4. How We Use Your Data</h2>
+
+    <h3>4.1 Core Platform Functions</h3>
+    <p>We use your personal data to:</p>
+    <ul>
+      <li>Create and manage your account</li>
+      <li>Display cat profiles on the map</li>
+      <li>Enable messaging between Users</li>
+      <li>Process PawsUp meetup verifications</li>
+      <li>Provide the community feed</li>
+      <li>Send service-related notifications</li>
+    </ul>
+
+    <h3>4.2 Safety and Security</h3>
+    <p>We use your data to:</p>
+    <ul>
+      <li>Detect and prevent fraud, abuse, and violations</li>
+      <li>Enforce our Terms and Conditions</li>
+      <li>Protect the safety of our Users and their cats</li>
+      <li>Respond to legal requests</li>
+    </ul>
+
+    <h3>4.3 Platform Improvement</h3>
+    <p>We use anonymized and aggregated data to:</p>
+    <ul>
+      <li>Analyze usage patterns and trends</li>
+      <li>Improve platform features and user experience</li>
+      <li>Develop new features</li>
+      <li>Fix bugs and technical issues</li>
+    </ul>
+
+    <h3>4.4 Marketing (With Consent)</h3>
+    <p>With your explicit consent, we may send you promotional communications about CatScanR features and updates. You can opt out at any time through your account settings or by following unsubscribe instructions in our communications.</p>
+    <p>We will never share your personal data with third parties for their direct marketing purposes without your explicit consent.</p>
+  </section>
+
+  <!-- 5. Your Rights -->
+  <section id="s5">
+    <h2>5. Your Rights</h2>
+    <p>Under Swiss nFADP and EU GDPR, you have the following rights:</p>
+
+    <h3>5.1 Right to Access</h3>
+    <p>You can access your personal data and obtain a copy of it. You can view and edit most of your information through your account settings. You also have the right to know the source of your data, confirm its processing, and understand the intended consequences.</p>
+
+    <h3>5.2 Right to Information</h3>
+    <p>You have the right to be informed about: (i) our identity and contact details; (ii) the processing purposes and legal basis; (iii) recipients of your personal data; (iv) storage periods; and (v) whether providing data is a legal or contractual requirement.</p>
+
+    <h3>5.3 Right to Rectification</h3>
+    <p>You can correct inaccurate or incomplete personal data through your account settings or by contacting us.</p>
+
+    <h3>5.4 Right to Erasure</h3>
+    <p>You can request deletion of your personal data when it is no longer needed for its original purpose. Note that we retain your email address for 5 years after deletion to prove we fulfilled your request, as required by law.</p>
+
+    <h3>5.5 Right to Restriction</h3>
+    <p>You can request that we limit how we use your personal data in certain circumstances, such as when you dispute the accuracy of your data.</p>
+
+    <h3>5.6 Right to Object</h3>
+    <p>You can object to processing of your personal data for specific purposes if there is a serious and legitimate reason.</p>
+
+    <h3>5.7 Right to Data Portability</h3>
+    <p>You have the right to receive your personal data in a structured, commonly used, and machine-readable format and to transmit it to another controller.</p>
+
+    <h3>5.8 Right to Withdraw Consent</h3>
+    <p>You can withdraw consent for data processing at any time through your account settings.</p>
+
+    <h3>5.9 Right to Lodge a Complaint</h3>
+    <p>If you are in Switzerland, you have the right to lodge a complaint with the Swiss Federal Data Protection and Information Commissioner (FDPIC). If you are in the EU/EEA, you can lodge a complaint with your local data protection authority.</p>
+
+    <h3>5.10 How to Exercise Your Rights</h3>
+    <p>To exercise any of these rights, contact us at <a href="mailto:support@catscanr.app">support@catscanr.app</a>. Most rights can be exercised directly through your account settings. Exercising these rights is free of charge.</p>
+  </section>
+
+  <!-- 6. Data Storage & Security -->
+  <section id="s6">
+    <h2>6. Data Storage &amp; Security</h2>
+
+    <h3>6.1 Storage Infrastructure</h3>
+    <p>Your data is stored on Google Firebase servers. We store data for as long as necessary to provide our services and comply with legal requirements. After you delete your account, we retain only your email address for 5 years for legal compliance purposes.</p>
+
+    <h3>6.2 Security Measures</h3>
+    <p>We implement appropriate technical and organizational measures to protect your data, including:</p>
+    <ul>
+      <li>Encryption of data in transit and at rest</li>
+      <li>Secure authentication protocols</li>
+      <li>Regular security assessments</li>
+      <li>Access controls and monitoring</li>
+    </ul>
+    <p>While we strive to protect your data, no method of transmission over the internet is 100% secure. You are responsible for keeping your account credentials confidential. We will never send you unsolicited emails requesting your password or account information.</p>
+
+    <h3>6.3 Data Breach Notification</h3>
+    <p>If a security breach affects your personal data and is likely to result in a high risk to your rights and freedoms, we will notify you without undue delay in accordance with applicable Swiss and EU data protection laws.</p>
+  </section>
+
+  <!-- 7. Data Sharing -->
+  <section id="s7">
+    <h2>7. Data Sharing</h2>
+
+    <h3>7.1 With Other Users</h3>
+    <p>Your cat profile information (name, photos, videos, breed, age, sex, color, city-level location, bio, social media links) is visible to all Users on the map and in search results. Your exact home address is never displayed publicly &mdash; only your approximate location is shown as a pin on the map.</p>
+    <p>When you message other Users, your display name and profile become visible to them.</p>
+    <p>PawsUp meetup information may appear in the community feed if both users consent to sharing the meetup publicly.</p>
+
+    <h3>7.2 With Service Providers</h3>
+    <p>We share data with trusted service providers who help us operate CatScanR:</p>
+    <ul>
+      <li>Google Firebase (hosting, database, authentication, analytics)</li>
+      <li>Google Maps (map display and location services)</li>
+      <li>Cloud messaging providers (push notifications)</li>
+    </ul>
+    <p>These providers are contractually obligated to protect your data and use it only for providing services to us. They may process data outside Switzerland and the EU/EEA, in which case we ensure appropriate safeguards are in place.</p>
+
+    <h3>7.3 For Legal Reasons</h3>
+    <p>We may disclose your information if required by law, legal process, government request, or to protect the rights, property, or safety of CatScanR, our users, or others. This includes cooperation with law enforcement in cases of suspected cat abuse or other illegal activities.</p>
+
+    <h3>7.4 Business Transfers</h3>
+    <p>If CatScanR is involved in a merger, acquisition, or sale of assets, your data may be transferred as part of that transaction. We will notify you of any such change in ownership or control of your personal data.</p>
+  </section>
+
+  <!-- 8. Location Data -->
+  <section id="s8">
+    <h2>8. Location Data</h2>
+    <p>CatScanR uses location data for core features:</p>
+    <ul>
+      <li>Displaying cat profiles on the map</li>
+      <li>Showing nearby cats and Users</li>
+      <li>Verifying PawsUp meetups via GPS proximity</li>
+    </ul>
+    <p>You can control location permissions through your device settings. Disabling location will limit map display and PawsUp verification features. Location data is only collected when you actively use these features, not continuously in the background.</p>
+  </section>
+
+  <!-- 9. Third-Party Services -->
+  <section id="s9">
+    <h2>9. Third-Party Services</h2>
+    <p>CatScanR integrates with Google Maps, which is subject to Google&rsquo;s Terms of Service and Privacy Policy. By using CatScanR, you also agree to Google&rsquo;s terms regarding Maps usage.</p>
+    <p>Links to social media profiles (Instagram, TikTok, etc.) in cat profiles direct you to third-party platforms that have their own privacy policies. We are not responsible for how these platforms handle your data.</p>
+  </section>
+
+  <!-- 10. International Data Transfers -->
+  <section id="s10">
+    <h2>10. International Data Transfers</h2>
+    <p>Your personal data may be transferred to and stored in countries outside Switzerland and the European Union, including the United States (where Google Firebase servers are located).</p>
+    <p>For transfers from Switzerland, we comply with Swiss data protection law and ensure appropriate safeguards are in place.</p>
+    <p>For transfers from the EU/EEA, we rely on: (i) the European Commission&rsquo;s adequacy decisions recognizing certain countries as providing adequate protection, (ii) standard contractual clauses approved by the European Commission, or (iii) other legally recognized transfer mechanisms.</p>
+  </section>
+
+  <!-- 11. Children's Privacy -->
+  <section id="s11">
+    <h2>11. Children&rsquo;s Privacy</h2>
+    <p>CatScanR is not intended for individuals under 18. We do not knowingly collect information from children. If you believe a child has provided us with personal information, contact us immediately at <a href="mailto:support@catscanr.app">support@catscanr.app</a> and we will delete such information from our systems.</p>
+  </section>
+
+  <!-- 12. Contact Us -->
+  <section id="s12">
+    <h2>12. Contact Us</h2>
+    <p>If you have questions about this Privacy Policy, wish to exercise your privacy rights, or want to file a complaint, contact us at:</p>
+    <div class="contact-box">
+      <p><strong>Email:</strong> <a href="mailto:support@catscanr.app">support@catscanr.app</a></p>
+      <br>
+      <p><strong>Swiss Data Protection Authority:</strong><br>
+      Federal Data Protection and Information Commissioner (FDPIC)<br>
+      Feldeggweg 1, 3003 Bern, Switzerland<br>
+      Website: <a href="https://www.edoeb.admin.ch" target="_blank">www.edoeb.admin.ch</a></p>
+    </div>
+  </section>
+
+  <!-- 13. Feedback -->
+  <section id="s13">
+    <h2>13. Feedback</h2>
+    <p>We value your feedback and are committed to continuously improving our privacy practices. When you provide feedback about our Platform or this Privacy Policy, you agree that we may use it freely to improve our services, without any obligation to you.</p>
+  </section>
+
+</main>
+
+<!-- FOOTER -->
+<footer>
+  <div class="footer-inner">
+    <div class="footer-left">
+      <img src="/logo.svg" alt="CatScanR" class="footer-logo">
+      <span class="footer-copy">&copy; 2026 CatScanR</span>
+    </div>
+    <div class="footer-links">
+      <a href="/privacy/">Privacy Policy</a>
+      <a href="mailto:support@catscanr.app">Contact</a>
+    </div>
+  </div>
+</footer>
+
+</body>
+</html>

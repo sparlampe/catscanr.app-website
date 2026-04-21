@@ -1,0 +1,1033 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <link rel="icon" href="/icon.svg" type="image/svg+xml">
+  <link rel="apple-touch-icon" href="/apple-touch-icon.png">
+  <link rel="manifest" href="/manifest.json">
+  <meta name="theme-color" content="#F2C00C">
+  <title>CatScanR — Find Cat Lovers Near You</title>
+  <meta name="description" content="Discover cats and fellow cat lovers nearby on the map. Chat, meet safely, and verify real-world meetups with PawsUp.">
+  <link rel="preconnect" href="https://fonts.googleapis.com">
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+  <link href="https://fonts.googleapis.com/css2?family=Bricolage+Grotesque:opsz,wght@12..96,400;12..96,600;12..96,800&family=DM+Sans:ital,opsz,wght@0,9..40,400;0,9..40,500;0,9..40,600;1,9..40,400&display=swap" rel="stylesheet">
+  <style>
+    :root {
+      --gold: #F2C00C;
+      --amber: #F6AA20;
+      --peach: #FFD8A8;
+      --cream: #FFF8ED;
+      --warm-white: #FFFCF5;
+      --bg: #FAF6EE;
+      --text: #2D2417;
+      --text-mid: #5C4E3C;
+      --text-light: #8A7D6B;
+      --border: #EDE5D8;
+      --radius: 20px;
+    }
+
+    * { margin: 0; padding: 0; box-sizing: border-box; }
+
+    html { scroll-behavior: smooth; }
+
+    body {
+      font-family: 'DM Sans', sans-serif;
+      background: var(--warm-white);
+      color: var(--text);
+      line-height: 1.65;
+      overflow-x: hidden;
+      -webkit-font-smoothing: antialiased;
+    }
+
+    /* ---- Noise overlay ---- */
+    body::before {
+      content: '';
+      position: fixed;
+      inset: 0;
+      z-index: 9999;
+      pointer-events: none;
+      opacity: 0.025;
+      background-image: url("data:image/svg+xml,%3Csvg viewBox='0 0 256 256' xmlns='http://www.w3.org/2000/svg'%3E%3Cfilter id='n'%3E%3CfeTurbulence type='fractalNoise' baseFrequency='0.9' numOctaves='4' stitchTiles='stitch'/%3E%3C/filter%3E%3Crect width='100%25' height='100%25' filter='url(%23n)'/%3E%3C/svg%3E");
+      background-repeat: repeat;
+      background-size: 256px;
+    }
+
+    /* ---- Typography ---- */
+    h1, h2, h3, h4 {
+      font-family: 'Bricolage Grotesque', serif;
+      font-weight: 800;
+      line-height: 1.15;
+      letter-spacing: -0.02em;
+    }
+
+    /* ---- Utility ---- */
+    .container {
+      max-width: 1200px;
+      margin: 0 auto;
+      padding: 0 24px;
+    }
+
+    /* ---- NAV ---- */
+    nav {
+      position: fixed;
+      top: 0;
+      left: 0;
+      right: 0;
+      z-index: 100;
+      padding: 16px 24px;
+      transition: background 0.4s, box-shadow 0.4s;
+    }
+    nav.scrolled {
+      background: rgba(255, 252, 245, 0.92);
+      backdrop-filter: blur(12px);
+      -webkit-backdrop-filter: blur(12px);
+      box-shadow: 0 1px 0 var(--border);
+    }
+    nav .nav-inner {
+      max-width: 1200px;
+      margin: 0 auto;
+      display: flex;
+      align-items: center;
+      justify-content: space-between;
+    }
+    nav .logo { height: 40px; }
+    nav .nav-links { display: flex; gap: 32px; align-items: center; }
+    nav .nav-links a {
+      font-size: 14px;
+      font-weight: 500;
+      color: var(--text-mid);
+      text-decoration: none;
+      letter-spacing: 0.01em;
+      transition: color 0.2s;
+    }
+    nav .nav-links a:hover { color: var(--amber); }
+    nav .nav-cta {
+      background: var(--gold);
+      color: #fff;
+      padding: 10px 24px;
+      border-radius: 100px;
+      font-size: 14px;
+      font-weight: 600;
+      text-decoration: none;
+      transition: transform 0.2s, box-shadow 0.2s;
+      box-shadow: 0 2px 12px rgba(242, 192, 12, 0.3);
+    }
+    nav .nav-cta:hover {
+      transform: translateY(-1px);
+      box-shadow: 0 4px 20px rgba(242, 192, 12, 0.4);
+    }
+
+    /* ---- HERO ---- */
+    .hero {
+      min-height: 100vh;
+      display: flex;
+      align-items: center;
+      position: relative;
+      overflow: hidden;
+      padding: 120px 24px 80px;
+    }
+    .hero::before {
+      content: '';
+      position: absolute;
+      top: -200px;
+      right: -200px;
+      width: 800px;
+      height: 800px;
+      background: radial-gradient(circle, rgba(242, 192, 12, 0.12) 0%, transparent 70%);
+      pointer-events: none;
+    }
+    .hero::after {
+      content: '';
+      position: absolute;
+      bottom: -300px;
+      left: -200px;
+      width: 600px;
+      height: 600px;
+      background: radial-gradient(circle, rgba(246, 170, 32, 0.08) 0%, transparent 70%);
+      pointer-events: none;
+    }
+
+    .hero .container {
+      display: grid;
+      grid-template-columns: 1fr 1fr;
+      gap: 80px;
+      align-items: center;
+      position: relative;
+    }
+
+    .hero-text { max-width: 560px; }
+
+    .hero-badge {
+      display: inline-flex;
+      align-items: center;
+      gap: 8px;
+      background: var(--cream);
+      border: 1px solid var(--border);
+      padding: 8px 16px;
+      border-radius: 100px;
+      font-size: 13px;
+      font-weight: 500;
+      color: var(--text-mid);
+      margin-bottom: 28px;
+    }
+    .hero-badge .dot {
+      width: 8px;
+      height: 8px;
+      border-radius: 50%;
+      background: var(--gold);
+      animation: pulse 2s infinite;
+    }
+
+    @keyframes pulse {
+      0%, 100% { opacity: 1; transform: scale(1); }
+      50% { opacity: 0.5; transform: scale(0.8); }
+    }
+
+    .hero h1 {
+      font-size: clamp(42px, 5.5vw, 72px);
+      color: var(--text);
+      margin-bottom: 24px;
+    }
+    .hero h1 .highlight {
+      color: var(--amber);
+      position: relative;
+    }
+    .hero h1 .highlight::after {
+      content: '';
+      position: absolute;
+      bottom: 2px;
+      left: 0;
+      right: 0;
+      height: 6px;
+      background: var(--peach);
+      border-radius: 3px;
+      z-index: -1;
+    }
+
+    .hero-sub {
+      font-size: 18px;
+      color: var(--text-mid);
+      margin-bottom: 40px;
+      max-width: 460px;
+      line-height: 1.7;
+    }
+
+    .hero-ctas {
+      display: flex;
+      gap: 16px;
+      flex-wrap: wrap;
+    }
+
+    .btn-primary {
+      display: inline-flex;
+      align-items: center;
+      gap: 10px;
+      background: var(--text);
+      color: #fff;
+      padding: 16px 32px;
+      border-radius: 16px;
+      font-size: 15px;
+      font-weight: 600;
+      text-decoration: none;
+      transition: transform 0.25s, box-shadow 0.25s;
+      box-shadow: 0 4px 24px rgba(0,0,0,0.1);
+    }
+    .btn-primary:hover {
+      transform: translateY(-2px);
+      box-shadow: 0 8px 32px rgba(0,0,0,0.15);
+    }
+    .btn-primary svg { width: 20px; height: 20px; }
+
+    .btn-secondary {
+      display: inline-flex;
+      align-items: center;
+      gap: 10px;
+      background: var(--warm-white);
+      color: var(--text);
+      padding: 16px 32px;
+      border-radius: 16px;
+      font-size: 15px;
+      font-weight: 600;
+      text-decoration: none;
+      border: 1.5px solid var(--border);
+      transition: transform 0.25s, border-color 0.25s;
+    }
+    .btn-secondary:hover {
+      transform: translateY(-2px);
+      border-color: var(--gold);
+    }
+    .btn-secondary svg { width: 20px; height: 20px; }
+
+    /* Hero visual */
+    .hero-visual {
+      position: relative;
+      display: flex;
+      justify-content: center;
+    }
+    .phone-frame {
+      width: 280px;
+      height: 580px;
+      background: #fff;
+      border-radius: 40px;
+      box-shadow:
+        0 20px 60px rgba(45, 36, 23, 0.12),
+        0 0 0 1px rgba(0,0,0,0.04),
+        inset 0 0 0 6px #fff,
+        inset 0 0 0 8px #e8e2d8;
+      overflow: hidden;
+      position: relative;
+      z-index: 2;
+    }
+    .phone-screen {
+      width: 100%;
+      height: 100%;
+      background: linear-gradient(180deg, #fff 0%, #f9f6f0 100%);
+      display: flex;
+      flex-direction: column;
+      padding: 24px 0 0;
+    }
+    .phone-search {
+      margin: 0 16px 12px;
+      background: #f5f2ec;
+      border-radius: 24px;
+      padding: 12px 16px;
+      display: flex;
+      align-items: center;
+      gap: 8px;
+      font-size: 13px;
+      color: var(--text-light);
+    }
+    .phone-filters {
+      display: flex;
+      gap: 8px;
+      padding: 0 16px 12px;
+      overflow: hidden;
+    }
+    .phone-pill {
+      padding: 6px 14px;
+      border-radius: 20px;
+      font-size: 12px;
+      font-weight: 500;
+      white-space: nowrap;
+      background: #f5f2ec;
+      color: var(--text-mid);
+    }
+    .phone-pill.active {
+      background: var(--amber);
+      color: #fff;
+    }
+    .phone-map {
+      flex: 1;
+      background:
+        radial-gradient(circle at 30% 40%, rgba(246, 170, 32, 0.08) 0%, transparent 50%),
+        radial-gradient(circle at 70% 60%, rgba(242, 192, 12, 0.06) 0%, transparent 50%),
+        linear-gradient(180deg, #f0ece4 0%, #e8e4dc 100%);
+      position: relative;
+      overflow: hidden;
+    }
+    .phone-map::before {
+      content: '';
+      position: absolute;
+      inset: 0;
+      background:
+        linear-gradient(0deg, transparent 49.5%, #d8d4cc 49.5%, #d8d4cc 50.5%, transparent 50.5%),
+        linear-gradient(90deg, transparent 49.5%, #d8d4cc 49.5%, #d8d4cc 50.5%, transparent 50.5%);
+      background-size: 60px 60px;
+      opacity: 0.4;
+    }
+    .cat-pin {
+      position: absolute;
+      width: 36px;
+      height: 42px;
+      display: flex;
+      align-items: flex-start;
+      justify-content: center;
+      animation: float 3s ease-in-out infinite;
+    }
+    .cat-pin .pin-body {
+      width: 36px;
+      height: 36px;
+      background: var(--gold);
+      border-radius: 50% 50% 50% 0;
+      transform: rotate(-45deg);
+      display: flex;
+      align-items: center;
+      justify-content: center;
+      box-shadow: 0 3px 12px rgba(242, 192, 12, 0.4);
+    }
+    .cat-pin .pin-icon {
+      transform: rotate(45deg);
+      font-size: 16px;
+      line-height: 1;
+    }
+    .cat-pin:nth-child(1) { top: 15%; left: 20%; animation-delay: 0s; }
+    .cat-pin:nth-child(2) { top: 35%; left: 55%; animation-delay: 0.5s; }
+    .cat-pin:nth-child(3) { top: 60%; left: 30%; animation-delay: 1s; }
+    .cat-pin:nth-child(4) { top: 45%; left: 75%; animation-delay: 1.5s; }
+    .cat-pin:nth-child(5) { top: 75%; left: 60%; animation-delay: 0.8s; }
+
+    .user-dot {
+      position: absolute;
+      top: 42%;
+      left: 45%;
+      width: 16px;
+      height: 16px;
+      background: var(--text);
+      border-radius: 50%;
+      border: 3px solid #fff;
+      box-shadow: 0 0 0 6px rgba(45, 36, 23, 0.1);
+    }
+
+    @keyframes float {
+      0%, 100% { transform: translateY(0); }
+      50% { transform: translateY(-4px); }
+    }
+
+    .phone-tabs {
+      display: flex;
+      padding: 12px 16px;
+      background: #fff;
+      border-top: 1px solid #eee;
+      gap: 4px;
+    }
+    .phone-tab {
+      flex: 1;
+      text-align: center;
+      font-size: 10px;
+      font-weight: 500;
+      color: var(--text-light);
+      padding: 4px 0;
+    }
+    .phone-tab.active { color: var(--amber); }
+    .phone-tab span { display: block; font-size: 16px; margin-bottom: 2px; }
+
+    /* Floating cards around phone */
+    .float-card {
+      position: absolute;
+      background: #fff;
+      border-radius: 16px;
+      padding: 14px 18px;
+      box-shadow: 0 8px 32px rgba(45, 36, 23, 0.08);
+      border: 1px solid rgba(0,0,0,0.04);
+      font-size: 13px;
+      font-weight: 500;
+      display: flex;
+      align-items: center;
+      gap: 10px;
+      z-index: 3;
+      animation: floatCard 4s ease-in-out infinite;
+    }
+    .float-card:nth-child(1) { top: 8%; right: -20px; animation-delay: 0s; }
+    .float-card:nth-child(2) { bottom: 20%; left: -30px; animation-delay: 1.2s; }
+    .float-card:nth-child(3) { bottom: 8%; right: -10px; animation-delay: 2.4s; }
+
+    @keyframes floatCard {
+      0%, 100% { transform: translateY(0); }
+      50% { transform: translateY(-8px); }
+    }
+
+    .float-card .fc-icon {
+      width: 36px;
+      height: 36px;
+      border-radius: 10px;
+      display: flex;
+      align-items: center;
+      justify-content: center;
+      font-size: 18px;
+      flex-shrink: 0;
+    }
+
+    /* ---- FEATURES ---- */
+    .features {
+      padding: 120px 24px;
+      background: var(--bg);
+      position: relative;
+    }
+    .features::before {
+      content: '';
+      position: absolute;
+      top: 0;
+      left: 0;
+      right: 0;
+      height: 1px;
+      background: linear-gradient(90deg, transparent, var(--border), transparent);
+    }
+
+    .section-label {
+      font-family: 'DM Sans', sans-serif;
+      font-size: 13px;
+      font-weight: 600;
+      letter-spacing: 0.08em;
+      text-transform: uppercase;
+      color: var(--amber);
+      margin-bottom: 16px;
+    }
+
+    .section-title {
+      font-size: clamp(32px, 4vw, 48px);
+      margin-bottom: 20px;
+      max-width: 600px;
+    }
+
+    .section-desc {
+      font-size: 17px;
+      color: var(--text-mid);
+      max-width: 520px;
+      margin-bottom: 64px;
+      line-height: 1.7;
+    }
+
+    .features-grid {
+      display: grid;
+      grid-template-columns: repeat(3, 1fr);
+      gap: 24px;
+    }
+
+    .feature-card {
+      background: var(--warm-white);
+      border-radius: var(--radius);
+      padding: 36px 32px;
+      border: 1px solid var(--border);
+      transition: transform 0.3s, box-shadow 0.3s;
+      position: relative;
+      overflow: hidden;
+    }
+    .feature-card:hover {
+      transform: translateY(-4px);
+      box-shadow: 0 12px 40px rgba(45, 36, 23, 0.06);
+    }
+    .feature-card::after {
+      content: '';
+      position: absolute;
+      top: 0;
+      left: 0;
+      right: 0;
+      height: 3px;
+      background: linear-gradient(90deg, var(--gold), var(--amber));
+      opacity: 0;
+      transition: opacity 0.3s;
+    }
+    .feature-card:hover::after { opacity: 1; }
+
+    .feature-icon {
+      width: 52px;
+      height: 52px;
+      border-radius: 14px;
+      display: flex;
+      align-items: center;
+      justify-content: center;
+      font-size: 24px;
+      margin-bottom: 20px;
+      background: var(--cream);
+    }
+
+    .feature-card h3 {
+      font-size: 20px;
+      font-weight: 600;
+      margin-bottom: 10px;
+    }
+    .feature-card p {
+      font-size: 14px;
+      color: var(--text-mid);
+      line-height: 1.7;
+    }
+
+    /* ---- HOW IT WORKS ---- */
+    .how-it-works {
+      padding: 120px 24px;
+      position: relative;
+    }
+
+    .steps {
+      display: grid;
+      grid-template-columns: repeat(4, 1fr);
+      gap: 32px;
+      margin-top: 64px;
+      position: relative;
+    }
+    .steps::before {
+      content: '';
+      position: absolute;
+      top: 40px;
+      left: 12.5%;
+      right: 12.5%;
+      height: 2px;
+      background: linear-gradient(90deg, var(--peach), var(--gold), var(--amber), var(--gold));
+      z-index: 0;
+    }
+
+    .step {
+      text-align: center;
+      position: relative;
+      z-index: 1;
+    }
+    .step-num {
+      width: 80px;
+      height: 80px;
+      border-radius: 50%;
+      display: flex;
+      align-items: center;
+      justify-content: center;
+      font-size: 28px;
+      margin: 0 auto 20px;
+      background: var(--cream);
+      border: 2px solid var(--peach);
+      transition: transform 0.3s, background 0.3s;
+    }
+    .step:hover .step-num {
+      transform: scale(1.1);
+      background: var(--gold);
+    }
+    .step:hover .step-num span {
+      filter: grayscale(0) brightness(1.1);
+    }
+    .step h3 {
+      font-size: 20px;
+      font-weight: 600;
+      margin-bottom: 8px;
+    }
+    .step p {
+      font-size: 14px;
+      color: var(--text-mid);
+      line-height: 1.6;
+      max-width: 220px;
+      margin: 0 auto;
+    }
+
+    /* ---- USE CASES ---- */
+    .use-cases {
+      padding: 120px 24px;
+      background: var(--text);
+      color: #fff;
+      position: relative;
+      overflow: hidden;
+    }
+    .use-cases::before {
+      content: '';
+      position: absolute;
+      top: -200px;
+      right: -100px;
+      width: 500px;
+      height: 500px;
+      background: radial-gradient(circle, rgba(242, 192, 12, 0.1) 0%, transparent 70%);
+    }
+
+    .use-cases .section-label { color: var(--peach); }
+    .use-cases .section-title { color: #fff; }
+    .use-cases .section-desc { color: rgba(255,255,255,0.6); }
+
+    .cases-grid {
+      display: grid;
+      grid-template-columns: repeat(2, 1fr);
+      gap: 20px;
+    }
+
+    .case-card {
+      background: rgba(255,255,255,0.06);
+      border: 1px solid rgba(255,255,255,0.08);
+      border-radius: var(--radius);
+      padding: 32px;
+      transition: background 0.3s, transform 0.3s;
+    }
+    .case-card:hover {
+      background: rgba(255,255,255,0.1);
+      transform: translateY(-2px);
+    }
+
+    .case-icon {
+      font-size: 28px;
+      margin-bottom: 16px;
+      display: block;
+    }
+    .case-card h3 {
+      font-size: 18px;
+      font-weight: 600;
+      margin-bottom: 8px;
+      color: #fff;
+    }
+    .case-card p {
+      font-size: 14px;
+      color: rgba(255,255,255,0.55);
+      line-height: 1.7;
+    }
+
+    /* ---- CTA SECTION ---- */
+    .cta-section {
+      padding: 120px 24px;
+      text-align: center;
+      position: relative;
+    }
+    .cta-section::before {
+      content: '';
+      position: absolute;
+      top: 50%;
+      left: 50%;
+      transform: translate(-50%, -50%);
+      width: 600px;
+      height: 600px;
+      background: radial-gradient(circle, rgba(242, 192, 12, 0.08) 0%, transparent 60%);
+      pointer-events: none;
+    }
+    .cta-section .section-title {
+      margin: 0 auto 16px;
+      text-align: center;
+    }
+    .cta-section .section-desc {
+      margin: 0 auto 48px;
+      text-align: center;
+    }
+    .cta-buttons {
+      display: flex;
+      justify-content: center;
+      gap: 16px;
+      flex-wrap: wrap;
+    }
+
+    /* ---- FOOTER ---- */
+    footer {
+      padding: 48px 24px;
+      border-top: 1px solid var(--border);
+    }
+    footer .footer-inner {
+      max-width: 1200px;
+      margin: 0 auto;
+      display: flex;
+      justify-content: space-between;
+      align-items: center;
+    }
+    footer .footer-left {
+      display: flex;
+      align-items: center;
+      gap: 12px;
+    }
+    footer .footer-logo { height: 28px; opacity: 0.6; }
+    footer .footer-copy {
+      font-size: 13px;
+      color: var(--text-light);
+    }
+    footer .footer-links {
+      display: flex;
+      gap: 24px;
+    }
+    footer .footer-links a {
+      font-size: 13px;
+      color: var(--text-light);
+      text-decoration: none;
+      transition: color 0.2s;
+    }
+    footer .footer-links a:hover { color: var(--amber); }
+
+    /* ---- ANIMATIONS ---- */
+    .reveal {
+      opacity: 0;
+      transform: translateY(30px);
+      transition: opacity 0.8s cubic-bezier(0.16, 1, 0.3, 1), transform 0.8s cubic-bezier(0.16, 1, 0.3, 1);
+    }
+    .reveal.visible {
+      opacity: 1;
+      transform: translateY(0);
+    }
+
+    /* ---- RESPONSIVE ---- */
+    @media (max-width: 1024px) {
+      .hero .container { grid-template-columns: 1fr; gap: 60px; text-align: center; }
+      .hero-text { max-width: 100%; margin: 0 auto; }
+      .hero-sub { margin: 0 auto 40px; }
+      .hero-ctas { justify-content: center; }
+      .hero-visual { max-width: 360px; margin: 0 auto; }
+      .features-grid { grid-template-columns: repeat(2, 1fr); }
+      .steps { grid-template-columns: repeat(2, 1fr); gap: 40px; }
+      .steps::before { display: none; }
+    }
+
+    @media (max-width: 768px) {
+      .hero { min-height: auto; padding: 100px 24px 60px; }
+      .nav-links { display: none; }
+      .features-grid { grid-template-columns: 1fr; }
+      .cases-grid { grid-template-columns: 1fr; }
+      .float-card { display: none; }
+      .phone-frame { width: 240px; height: 500px; }
+      footer .footer-inner { flex-direction: column; gap: 16px; text-align: center; }
+    }
+
+    @media (max-width: 480px) {
+      .steps { grid-template-columns: 1fr; }
+      .hero-ctas { flex-direction: column; align-items: center; }
+      .btn-primary, .btn-secondary { width: 100%; justify-content: center; }
+    }
+  </style>
+</head>
+<body>
+
+<!-- NAV -->
+<nav id="nav">
+  <div class="nav-inner">
+    <a href="/"><img src="logo.svg" alt="CatScanR" class="logo"></a>
+    <div class="nav-links">
+      <a href="#features">Features</a>
+      <a href="#how-it-works">How It Works</a>
+      <a href="#use-cases">Use Cases</a>
+      <a href="#download" class="nav-cta">Get the App</a>
+    </div>
+  </div>
+</nav>
+
+<!-- HERO -->
+<section class="hero">
+  <div class="container">
+    <div class="hero-text">
+      <div class="hero-badge">
+        <span class="dot"></span>
+        Available on iOS &amp; Android
+      </div>
+      <h1>Find <span class="highlight">cat lovers</span> near you</h1>
+      <p class="hero-sub">Discover cats nearby on the map, connect with fellow cat enthusiasts, and turn chats into real-world meetups &mdash; safely verified with PawsUp.</p>
+      <div class="hero-ctas">
+        <a href="#download" class="btn-primary">
+          <svg viewBox="0 0 24 24" fill="currentColor"><path d="M17.05 20.28c-.98.95-2.05.8-3.08.35-1.09-.46-2.09-.48-3.24 0-1.44.62-2.2.44-3.06-.35C2.79 15.25 3.51 7.59 9.05 7.31c1.35.07 2.29.74 3.08.8 1.18-.24 2.31-.93 3.57-.84 1.51.12 2.65.72 3.4 1.8-3.12 1.87-2.38 5.98.48 7.13-.57 1.5-1.31 2.99-2.54 4.09zM12.03 7.25c-.15-2.23 1.66-4.07 3.74-4.25.29 2.58-2.34 4.5-3.74 4.25z"/></svg>
+          App Store
+        </a>
+        <a href="#download" class="btn-secondary">
+          <svg viewBox="0 0 24 24" fill="currentColor"><path d="M3.609 1.814L13.792 12 3.61 22.186a2.37 2.37 0 0 1-.497-.544 2.5 2.5 0 0 1-.392-1.324V3.682a2.5 2.5 0 0 1 .889-1.868zm.879-.587L15.388 11.1l-2.4 2.4L4.488 1.227zm11.1 10.073l2.727 1.573-2.11 1.217-2.317-2.317zm2.727-1.6L5.088.076a1.3 1.3 0 0 0-.6-.076L14.988 10.5z"/></svg>
+          Google Play
+        </a>
+      </div>
+    </div>
+
+    <div class="hero-visual">
+      <!-- Floating info cards -->
+      <div class="float-card">
+        <div class="fc-icon" style="background: #FFF3DD;">&#x1F43E;</div>
+        <div>
+          <div style="font-weight: 600; font-size: 14px;">PawsUp!</div>
+          <div style="font-size: 12px; color: var(--text-light);">Meetup verified</div>
+        </div>
+      </div>
+      <div class="float-card">
+        <div class="fc-icon" style="background: #E8F5E9;">&#x1F408;</div>
+        <div>
+          <div style="font-weight: 600; font-size: 14px;">Lucky joined</div>
+          <div style="font-size: 12px; color: var(--text-light);">Persian mix, 4y</div>
+        </div>
+      </div>
+      <div class="float-card">
+        <div class="fc-icon" style="background: #FDE7E7;">&#x1F4AC;</div>
+        <div>
+          <div style="font-weight: 600; font-size: 14px;">New message</div>
+          <div style="font-size: 12px; color: var(--text-light);">from KittyKeeper</div>
+        </div>
+      </div>
+
+      <!-- Phone mockup -->
+      <div class="phone-frame">
+        <div class="phone-screen">
+          <div class="phone-search">
+            <svg width="14" height="14" fill="none" stroke="#8A7D6B" stroke-width="2" stroke-linecap="round"><circle cx="6" cy="6" r="5"/><line x1="10" y1="10" x2="13" y2="13"/></svg>
+            search cats nearby...
+          </div>
+          <div class="phone-filters">
+            <div class="phone-pill">breed</div>
+            <div class="phone-pill active">5km</div>
+            <div class="phone-pill">interests</div>
+            <div class="phone-pill">age</div>
+          </div>
+          <div class="phone-map">
+            <div class="cat-pin"><div class="pin-body"><span class="pin-icon">&#x1F431;</span></div></div>
+            <div class="cat-pin"><div class="pin-body"><span class="pin-icon">&#x1F408;</span></div></div>
+            <div class="cat-pin"><div class="pin-body"><span class="pin-icon">&#x1F63A;</span></div></div>
+            <div class="cat-pin"><div class="pin-body"><span class="pin-icon">&#x1F431;</span></div></div>
+            <div class="cat-pin"><div class="pin-body"><span class="pin-icon">&#x1F408;</span></div></div>
+            <div class="user-dot"></div>
+          </div>
+          <div class="phone-tabs">
+            <div class="phone-tab active"><span>&#x1F3E0;</span>Home</div>
+            <div class="phone-tab"><span>&#x1F465;</span>Community</div>
+            <div class="phone-tab"><span>&#x1F4AC;</span>Chat</div>
+            <div class="phone-tab"><span>&#x1F464;</span>Profile</div>
+          </div>
+        </div>
+      </div>
+    </div>
+  </div>
+</section>
+
+<!-- FEATURES -->
+<section class="features" id="features">
+  <div class="container">
+    <div class="reveal">
+      <div class="section-label">Features</div>
+      <h2 class="section-title">Everything you need to connect with cat people</h2>
+      <p class="section-desc">CatScanR bridges online discovery and offline connection. Find cats, chat with their humans, and meet in real life.</p>
+    </div>
+
+    <div class="features-grid">
+      <div class="feature-card reveal">
+        <div class="feature-icon">&#x1F5FA;&#xFE0F;</div>
+        <h3>Map Discovery</h3>
+        <p>Find cats and cat lovers nearby on an interactive map. Filter by breed, age, color, and distance to discover your purrfect neighbors.</p>
+      </div>
+      <div class="feature-card reveal">
+        <div class="feature-icon">&#x1F431;</div>
+        <h3>Cat Profiles</h3>
+        <p>Create a digital album for your cat with photos, videos, breed info, and a shareable profile link. Your cat's cutest moments, always ready to show off.</p>
+      </div>
+      <div class="feature-card reveal">
+        <div class="feature-icon">&#x1F4AC;</div>
+        <h3>Chat &amp; Connect</h3>
+        <p>Start private conversations or create group chats with fellow cat lovers. Share photos, plan meetups, and coordinate cat care.</p>
+      </div>
+      <div class="feature-card reveal">
+        <div class="feature-icon">&#x1F4F0;</div>
+        <h3>Community Feed</h3>
+        <p>Stay updated with new cats in your area, verified meetups, and community activity. Your local cat news, all in one place.</p>
+      </div>
+      <div class="feature-card reveal">
+        <div class="feature-icon">&#x1F43E;</div>
+        <h3>PawsUp Verification</h3>
+        <p>Prove real-life meetups by scanning QR codes with GPS proximity check. Earn badges like Shelter Helper, Stray Guardian, and Explorer Cat Human.</p>
+      </div>
+      <div class="feature-card reveal">
+        <div class="feature-icon">&#x1F517;</div>
+        <h3>Shareable Profiles</h3>
+        <p>Every cat gets a unique profile URL. Share your cat's page on social media, in conversations, or when someone asks "Can I see your cat?"</p>
+      </div>
+    </div>
+  </div>
+</section>
+
+<!-- HOW IT WORKS -->
+<section class="how-it-works" id="how-it-works">
+  <div class="container">
+    <div class="reveal" style="text-align: center;">
+      <div class="section-label">How It Works</div>
+      <h2 class="section-title" style="margin: 0 auto 16px;">From screen to street in four steps</h2>
+      <p class="section-desc" style="margin: 0 auto 0;">CatScanR is not another social media app. It's a bridge between online discovery and real-world connection.</p>
+    </div>
+
+    <div class="steps">
+      <div class="step reveal">
+        <div class="step-num"><span>&#x1F50D;</span></div>
+        <h3>Discover</h3>
+        <p>Browse the map, search by breed, age, or location. Find cats and cat lovers near you.</p>
+      </div>
+      <div class="step reveal">
+        <div class="step-num"><span>&#x1F4AC;</span></div>
+        <h3>Connect</h3>
+        <p>Start a conversation. Send a message, share photos, plan when and where to meet.</p>
+      </div>
+      <div class="step reveal">
+        <div class="step-num"><span>&#x1F91D;</span></div>
+        <h3>Meet</h3>
+        <p>Meet in real life. Cat sitting, stray feeding, cat walking, or just hanging out with fellow cat lovers.</p>
+      </div>
+      <div class="step reveal">
+        <div class="step-num"><span>&#x1F43E;</span></div>
+        <h3>Verify</h3>
+        <p>Scan a QR code to earn a PawsUp. Build trust, collect badges, and grow the community.</p>
+      </div>
+    </div>
+  </div>
+</section>
+
+<!-- USE CASES -->
+<section class="use-cases" id="use-cases">
+  <div class="container">
+    <div class="reveal">
+      <div class="section-label">Use Cases</div>
+      <h2 class="section-title">Built for real cat life</h2>
+      <p class="section-desc">Whether you're looking for a cat sitter or want to help strays, CatScanR connects you with the right people nearby.</p>
+    </div>
+
+    <div class="cases-grid">
+      <div class="case-card reveal">
+        <span class="case-icon">&#x1F3E0;</span>
+        <h3>Find a Trusted Cat Sitter</h3>
+        <p>Search nearby, check profiles and PawsUp badges, message a sitter, and meet up to hand over the keys with confidence.</p>
+      </div>
+      <div class="case-card reveal">
+        <span class="case-icon">&#x1F3D9;&#xFE0F;</span>
+        <h3>Meet Cat Lovers While Traveling</h3>
+        <p>Open the map in any city and instantly discover local cat enthusiasts. Chat, meet up, and earn an Explorer PawsUp.</p>
+      </div>
+      <div class="case-card reveal">
+        <span class="case-icon">&#x1F36B;</span>
+        <h3>Coordinate Stray Feeding</h3>
+        <p>Post in the community feed about stray cats in your area. Connect with fellow feeders, split schedules, and meet to coordinate.</p>
+      </div>
+      <div class="case-card reveal">
+        <span class="case-icon">&#x1F4F8;</span>
+        <h3>Show Off Your Cat</h3>
+        <p>Your cat's profile is a digital album, always ready. When someone asks to see your cat, swipe through photos and share the link.</p>
+      </div>
+      <div class="case-card reveal">
+        <span class="case-icon">&#x1F440;</span>
+        <h3>Neighborhood Cat Watch</h3>
+        <p>Register your cat on the map. If a neighbor spots them wandering, they can message you directly. Peace of mind, one tap away.</p>
+      </div>
+      <div class="case-card reveal">
+        <span class="case-icon">&#x1F382;</span>
+        <h3>Cat Playdates &amp; Events</h3>
+        <p>Find cats the same age or breed. Arrange meetups for socialization, birthday parties, or just good old-fashioned cat fun.</p>
+      </div>
+    </div>
+  </div>
+</section>
+
+<!-- CTA -->
+<section class="cta-section" id="download">
+  <div class="container">
+    <div class="reveal">
+      <div class="section-label" style="text-align: center;">Download</div>
+      <h2 class="section-title">Stop scrolling.<br>Start connecting.</h2>
+      <p class="section-desc">Join a growing community of cat lovers who turn online chats into real-world friendships &mdash; powered by PawsUp.</p>
+      <div class="cta-buttons">
+        <a href="#download" class="btn-primary">
+          <svg viewBox="0 0 24 24" fill="currentColor"><path d="M17.05 20.28c-.98.95-2.05.8-3.08.35-1.09-.46-2.09-.48-3.24 0-1.44.62-2.2.44-3.06-.35C2.79 15.25 3.51 7.59 9.05 7.31c1.35.07 2.29.74 3.08.8 1.18-.24 2.31-.93 3.57-.84 1.51.12 2.65.72 3.4 1.8-3.12 1.87-2.38 5.98.48 7.13-.57 1.5-1.31 2.99-2.54 4.09zM12.03 7.25c-.15-2.23 1.66-4.07 3.74-4.25.29 2.58-2.34 4.5-3.74 4.25z"/></svg>
+          Download for iOS
+        </a>
+        <a href="#download" class="btn-secondary">
+          <svg viewBox="0 0 24 24" fill="currentColor"><path d="M3.609 1.814L13.792 12 3.61 22.186a2.37 2.37 0 0 1-.497-.544 2.5 2.5 0 0 1-.392-1.324V3.682a2.5 2.5 0 0 1 .889-1.868zm.879-.587L15.388 11.1l-2.4 2.4L4.488 1.227zm11.1 10.073l2.727 1.573-2.11 1.217-2.317-2.317zm2.727-1.6L5.088.076a1.3 1.3 0 0 0-.6-.076L14.988 10.5z"/></svg>
+          Download for Android
+        </a>
+      </div>
+    </div>
+  </div>
+</section>
+
+<!-- FOOTER -->
+<footer>
+  <div class="footer-inner">
+    <div class="footer-left">
+      <img src="logo.svg" alt="CatScanR" class="footer-logo">
+      <span class="footer-copy">&copy; 2026 CatScanR</span>
+    </div>
+    <div class="footer-links">
+      <a href="/privacy/">Privacy Policy</a>
+      <a href="mailto:support@catscanr.app">Contact</a>
+    </div>
+  </div>
+</footer>
+
+<script>
+  // Nav scroll effect
+  const nav = document.getElementById('nav');
+  window.addEventListener('scroll', () => {
+    nav.classList.toggle('scrolled', window.scrollY > 40);
+  });
+
+  // Reveal on scroll
+  const observer = new IntersectionObserver((entries) => {
+    entries.forEach((entry, i) => {
+      if (entry.isIntersecting) {
+        setTimeout(() => entry.target.classList.add('visible'), i * 80);
+        observer.unobserve(entry.target);
+      }
+    });
+  }, { threshold: 0.1, rootMargin: '0px 0px -40px 0px' });
+
+  document.querySelectorAll('.reveal').forEach(el => observer.observe(el));
+</script>
+
+</body>
+</html>
